@@ -1,0 +1,35 @@
+# ==============================================================
+# GASTRO-SIM · Publicación de la API en Render (Blueprint)
+# Render lee este archivo y crea el servicio solo. Los valores marcados
+# con "sync: false" son secretos o propios de cada proyecto: Render los
+# pide en su panel al crear el servicio. NUNCA se escriben aquí.
+# ==============================================================
+services:
+  - type: web
+    name: gastro-sim-api
+    runtime: docker
+    plan: free
+    region: virginia            # la más cercana a Supabase (aws us-east-1)
+    dockerfilePath: ./api/Dockerfile
+    dockerContext: ./api
+    healthCheckPath: /salud
+    autoDeploy: true            # cada cambio en main se publica solo
+    envVars:
+      - key: ENTORNO
+        value: produccion
+      - key: APP_VERSION
+        value: 1.0.0
+      - key: GEMINI_MODELOS
+        value: gemini-3.5-flash-lite,gemini-3.8-flash,gemini-3.6-flash
+      - key: CORS_ORIGENES       # la dirección de la página en Vercel (https://…vercel.app)
+        sync: false
+      - key: DATABASE_URL        # Supabase → Connect → cadena del "Session pooler"
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_JWT_SECRET
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
