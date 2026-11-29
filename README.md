@@ -273,10 +273,10 @@ Desde la fase 7, un docente o administrador también puede cambiar roles en la p
 ### Publicación en internet (v1.0)
 
 La API se publica en **Render** y la página en **Vercel**; la base de datos y el inicio de sesión siguen en **Supabase**.
-La configuración vive en el repositorio: `render.yaml` (API) y `vercel.json` (página). Las claves **nunca** se escriben ahí: cada servicio las pide en su panel.
+La configuración vive en el repositorio: `render.yaml` (API) y `frontend/vercel.json` (página). Las claves **nunca** se escriben ahí: cada servicio las pide en su panel.
 
 1. **Render** → *New* → *Blueprint* → elegir este repositorio. Render lee `render.yaml` y pide los valores secretos: `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_JWT_SECRET`, `SUPABASE_SERVICE_ROLE_KEY` y `GEMINI_API_KEY` (los mismos del `.env` local). En `CORS_ORIGENES` va la dirección de Vercel del paso 2 (al principio se puede poner `http://localhost:5173` y cambiarla después).
-2. **Vercel** → *Add New* → *Project* → importar este repositorio, sin cambiar nada más (lee `vercel.json`). En *Environment Variables*: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (pública) y `VITE_API_URL` = la dirección de Render (`https://gastro-sim-api.onrender.com`).
+2. **Vercel** → *Add New* → *Project* → importar este repositorio → en **frontend** elegir *Import single project* (Root Directory `frontend`, Framework Vite). En *Environment Variables*: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (pública) y `VITE_API_URL` = la dirección de Render (`https://gastro-sim-api.onrender.com`).
 3. **Render** → *Environment* → `CORS_ORIGENES` = la dirección de Vercel (`https://….vercel.app`).
 4. **Supabase** → *Authentication* → *URL Configuration*: *Site URL* y *Redirect URLs* = la dirección de Vercel.
 
