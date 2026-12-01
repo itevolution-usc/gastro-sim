@@ -1,27 +1,27 @@
 flowchart TB
-  subgraph V["Vista (componentes React)"]
+  subgraph V["Vista"]
     direction TB
-    P1["Páginas: Login, Activar2FA, Inicio,<br/>Simulador, PanelCaso, Retro, Tablero, Docente"]
-    P2["Escena3D (R3F): Tracto, Endoscopio,<br/>Hitos, Hallazgo, Minimapa"]
+    P1["paginas/: Ingresar, Activar2FA, Verificar2FA,<br/>Inicio, Caso, Intento, Desempeno,<br/>DocenteCasos, DocenteConfig, Usuarios"]
+    P2["componentes/: Marco, BarraSuperior,<br/>Escena3D, PanelEscena, ChatTutor, FormDecision"]
   end
-  subgraph VM["Modelo de vista (hooks + stores Zustand)"]
+  subgraph VM["Modelo de vista"]
     direction TB
-    H1["useSesion · useCaso · useIntento"]
-    H2["useEndoscopio · useTelemetria"]
-    H3["useTutor · useDocente"]
+    H1["useSesion (Zustand) · flujo.ts<br/><small>a qué pantalla va el usuario</small>"]
+    H2["caso.ts · intento.ts · docente.ts · desempeno.ts<br/><small>reglas de presentación probadas con Vitest</small>"]
+    H3["escena/motor.ts · ruta.ts<br/><small>three.js: endoscopio, hitos, hallazgo</small>"]
+    H4["escena/bus.ts → telemetria.ts<br/><small>Observer: eventos en lote</small>"]
   end
-  subgraph M["Modelo (servicios y datos)"]
+  subgraph M["Modelo"]
     direction TB
-    A1["clienteApi (fetch + JWT)"]
-    A2["supabase-js (Auth)"]
-    A3["Tipos TypeScript del contrato API"]
+    A1["api.ts<br/><small>fetch + token Bearer (Facade)</small>"]
+    A2["auth.ts · supabase.ts<br/><small>supabase-js: sesión y MFA</small>"]
   end
   P1 -- "eventos de usuario" --> H1
-  P2 -- "colisiones, cámara" --> H2
+  P1 --> H2
+  P2 --> H3
+  H3 -- "publica eventos" --> H4
   H1 -- "estado observable" --> P1
-  H2 --> P2
-  H3 --> P1
   H1 --> A1
-  H2 -- "lotes de eventos" --> A1
-  H3 --> A1
   H1 --> A2
+  H4 -- "lotes de eventos" --> A1
+  P1 --> A1

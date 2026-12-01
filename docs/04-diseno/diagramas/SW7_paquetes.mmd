@@ -1,24 +1,20 @@
 flowchart LR
   subgraph REPO["Repositorio gastro-sim"]
     direction TB
-    subgraph WEBP["web/  (React + TS)"]
+    subgraph WEBP["frontend/ · React"]
       direction TB
-      w1["src/paginas"]; w2["src/escena3d"]; w3["src/estado"]; w4["src/api"]; w5["public/escenas/*.glb"]
+      w1["src/paginas"]; w2["src/escena"]; w3["src/estado"]; w4["src/servicios"]; w6["src/componentes"]; w5["public/modelos/*.glb"]
     end
     subgraph APIP["api/  (FastAPI)"]
       direction TB
-      a1["app/routers"]; a2["app/servicios"]; a3["app/dominio"]; a4["app/infraestructura"]; a5["app/prompts (versionados)"]; a6["tests/"]
+      a1["app/routers"]; a2["app/casos · intentos · tutor"]; a3["app/alteraciones · admin"]; a4["app/llm · storage · db · seguridad"]; a5["scripts/cargar_imagenes.py"]; a6["tests/"]
     end
     subgraph DBP["db/"]
       direction TB
-      d1["migraciones/*.sql"]; d2["semillas/*.sql"]
+      d1["migraciones/*.sql"]; d2["verificaciones/*.sql"]
     end
-    subgraph MLP["ml/"]
-      direction TB
-      m1["entrenamiento.ipynb"]; m2["cargar_predicciones.py"]
-    end
-    DOC["docs/"]; DCK["docker-compose.yml · .env.example"]
+    DOC["docs/"]; DCK["docker-compose.yml · render.yaml · .env.example"]
   end
   w4 -. "contrato OpenAPI" .-> a1
   a4 -. "esquema" .-> d1
-  m2 -. "inserta en" .-> d1
+  a5 -. "inserta en" .-> d1
