@@ -6,7 +6,7 @@ Responsable: Nestor Velasco (Quality Manager). Resultados completos en el
 | Archivo | Qué mide |
 |---|---|
 | `carga_estres.py` | Carga (30 usuarios, 120 s) y estrés (50 a 400 usuarios, 30 s) contra la API en Docker |
-| `resultados_carga_estres.txt` | Salida de la ejecución del 28/11/2026 (JSON por escenario) |
+| `resultados_carga_estres.txt` | Salida de la ejecución del 29/11/2026 (JSON por escenario) |
 | `medir_escena.py` | FPS de la escena 3D y tiempo de carga con red limitada a 10 Mbps, en Chrome real |
 
 ## Resultados de carga y estrés (API local en Docker, 1 proceso de uvicorn)
