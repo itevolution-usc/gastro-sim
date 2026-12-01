@@ -12,7 +12,6 @@ import { esDocente } from '../estado/docente'
 import { accionHistorial, avanceNivel, fechaCorta, resultado } from '../estado/progreso'
 import { useSesion } from '../estado/sesion'
 import { api, ErrorApi, type Dificultad, type Progreso, type ResumenIntento } from '../servicios/api'
-import { cerrarSesion } from '../servicios/auth'
 
 export function Inicio() {
   const navegar = useNavigate()
@@ -62,11 +61,6 @@ export function Inicio() {
     }
   }
 
-  async function salir() {
-    await cerrarSesion()
-    navegar('/ingresar', { replace: true })
-  }
-
   const avance = progreso ? avanceNivel(progreso) : null
 
   return (
@@ -92,7 +86,7 @@ export function Inicio() {
               <Link to="/docente/usuarios">Usuarios y roles (W20)</Link>
             </nav>
           )}
-          <form className="formulario nuevo-caso" onSubmit={nuevoCaso}>
+          <form id="nuevo-caso" className="formulario nuevo-caso" onSubmit={nuevoCaso}>
             <h2>Nuevo caso clínico</h2>
             <label>
               Dificultad
@@ -198,10 +192,6 @@ export function Inicio() {
           </div>
         )}
       </section>
-
-      <button className="secundario cerrar-sesion" onClick={salir}>
-        Cerrar sesión
-      </button>
     </Marco>
   )
 }

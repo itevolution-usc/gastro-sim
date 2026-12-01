@@ -1,38 +1,82 @@
-/* Responsable: Cristian Cruz · Estilos base (colores de los wireframes W01–W21) */
+/* Responsable: Cristian Cruz · Estilos base con la paleta de los wireframes de Figma (W01–W21):
+   azul institucional #1F3A5F, fondo #F4F6FA, texto #1E293B y gris #64748B. Tema claro siempre,
+   como en el diseño aprobado (no cambia con el modo oscuro del sistema). */
 :root {
-  --fondo: #eef1f0;
+  --fondo: #f4f6fa;
   --tarjeta: #ffffff;
-  --texto: #17201f;
-  --suave: #56625f;
-  --linea: #d3dbd8;
-  --marca: #0e5f5c;
+  --texto: #1e293b;
+  --suave: #64748b;
+  --linea: #d5deea;
+  --marca: #1f3a5f;
   --marca-texto: #ffffff;
+  --acento: #7fb3e6;
+  --exito: #15803d;
+  --exito-fondo: #e8f5ec;
   --error: #b42318;
   --error-fondo: #fdecea;
-  --info-fondo: #e6f2f1;
-  font: 16px/1.5 system-ui, 'Segoe UI', Roboto, sans-serif;
+  --info-fondo: #eaf0f8;
+  --aviso-fondo: #fff4d6;
+  --aviso-texto: #7a5b00;
+  font: 16px/1.5 Arial, system-ui, 'Segoe UI', Roboto, sans-serif;
   color: var(--texto);
   background: var(--fondo);
-  color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fondo: #0f1514;
-    --tarjeta: #18211f;
-    --texto: #e4ece9;
-    --suave: #a2b1ac;
-    --linea: #2c3936;
-    --marca: #5cc2bb;
-    --marca-texto: #0f1514;
-    --error: #ff8a80;
-    --error-fondo: #3a1d1b;
-    --info-fondo: #1d2e2c;
-  }
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--fondo); }
+
+/* ---------- W01–W05: pantalla partida (marca a la izquierda, formulario a la derecha) ---------- */
+.pagina-cuenta { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); }
+.lado-marca { background: var(--marca); color: #fff; padding: 96px 60px 48px; display: grid; align-content: start; gap: 8px; }
+.nombre-marca { font-size: 40px; font-weight: 700; margin: 0; letter-spacing: 0.01em; }
+.lema { font-size: 20px; margin: 0 0 40px; color: #dce6f2; }
+.ilustracion { position: relative; aspect-ratio: 4 / 3; max-width: 520px; border-radius: 10px; overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, #1a0b0b 0 9%, #5a2a2a 26%, #b9736d 52%, #f0a49c 78%); border: 1px solid rgb(255 255 255 / 0.25); }
+.ilustracion-mira { position: absolute; top: 50%; left: 50%; width: 26%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 2px solid rgb(127 179 230 / 0.9); border-radius: 50%; }
+.descargo { margin: 40px 0 0; color: #dce6f2; font-size: 15px; line-height: 1.6; }
+.lado-formulario { display: grid; place-content: center; justify-items: center; gap: 12px; padding: 32px 16px; }
+@media (max-width: 860px) {
+  .pagina-cuenta { grid-template-columns: 1fr; }
+  .lado-marca { padding: 28px 20px; }
+  .lema { margin-bottom: 0; }
+  .ilustracion, .descargo { display: none; }
+}
+
+/* ---------- W06 en adelante: barra superior y menú de usuario (W17) ---------- */
+.app { min-height: 100vh; display: grid; grid-template-rows: auto 1fr; grid-template-columns: minmax(0, 1fr); }
+.barra-superior { background: var(--marca); color: #fff; display: flex; align-items: center; gap: 20px 32px; padding: 0 40px; min-height: 64px; flex-wrap: wrap; position: sticky; top: 0; z-index: 5; }
+.barra-marca { color: #fff; font-weight: 700; font-size: 21px; text-decoration: none; }
+.barra-nav { display: flex; gap: 4px 28px; flex-wrap: wrap; }
+.barra-nav a { color: #fff; text-decoration: none; font-size: 15px; padding: 20px 0 16px; border-bottom: 4px solid transparent; opacity: 0.92; }
+.barra-nav a.activo { font-weight: 700; border-bottom-color: var(--acento); opacity: 1; }
+.insignia-academica { margin-left: auto; background: var(--aviso-fondo); color: var(--aviso-texto); font-size: 13px; font-weight: 700; padding: 5px 16px; border-radius: 999px; }
+.menu-usuario { position: relative; }
+.menu-usuario summary { list-style: none; display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 15px; }
+.menu-usuario summary::-webkit-details-marker { display: none; }
+.menu-usuario summary::after { content: '▾'; font-size: 12px; }
+.avatar { display: grid; place-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--acento); color: var(--marca); font-weight: 700; }
+.menu-panel { position: absolute; right: 0; top: calc(100% + 12px); width: 260px; background: var(--tarjeta); color: var(--texto); border: 1px solid var(--linea); border-radius: 10px; padding: 14px 16px; display: grid; gap: 8px; box-shadow: 0 12px 32px rgb(15 23 42 / 0.18); }
+.menu-quien { margin: 0; display: grid; }
+.menu-quien small, .menu-dato { color: var(--suave); font-size: 13px; margin: 0; word-break: break-all; }
+.menu-panel .secundario { margin: 4px 0 0; }
+.contenido { width: min(1360px, 100%); margin: 0 auto; padding: 28px 40px 24px; display: grid; align-content: start; gap: 16px; }
+.encabezado-pagina { display: flex; align-items: flex-start; gap: 12px; }
+.encabezado-pagina h1 { font-size: 1.75rem; }
+.encabezado-pagina .subtitulo { margin: 0; }
+.encabezado-pagina .codigo { margin-left: auto; }
+.tarjeta-app { background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 10px; padding: 24px; }
+.tarjeta-app.angosta { width: min(640px, 100%); }
+.contenido .pie { text-align: left; }
+@media (max-width: 760px) {
+  .barra-superior { padding: 10px 16px; gap: 8px 18px; position: static; }
+  .barra-nav { gap: 4px 18px; }
+  .barra-nav a { padding: 6px 0; border-bottom-width: 3px; }
+  .menu-panel { right: auto; left: 0; }
+  .insignia-academica { margin-left: 0; }
+  .contenido { padding: 20px 16px; }
+  .tarjeta-app { padding: 16px; }
+}
 
 .pagina { min-height: 100vh; display: grid; place-content: center; gap: 12px; padding: 24px 16px; }
 .tarjeta { width: min(440px, calc(100vw - 32px)); background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 12px; padding: 28px; box-shadow: 0 8px 28px rgb(0 0 0 / 0.08); }
@@ -124,7 +168,7 @@ legend { font-weight: 700; padding: 0 6px; }
 .historia-plegada { margin-top: 12px; }
 .historia-plegada summary { cursor: pointer; color: var(--marca); font-weight: 600; }
 .veredicto { font-size: 1.1rem; padding: 10px 12px; border-radius: 8px; margin: 0 0 12px; }
-.veredicto.bien { background: var(--info-fondo); }
+.veredicto.bien { background: var(--exito-fondo); color: var(--exito); }
 .veredicto.mal { background: var(--error-fondo); color: var(--error); }
 .resultado .datos dd { text-transform: none; }
 .explicacion { padding-left: 20px; margin: 8px 0 12px; }
@@ -197,7 +241,7 @@ legend { font-weight: 700; padding: 0 6px; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--linea); white-space: nowrap; }
 th { color: var(--suave); font-weight: 600; }
-td.bien { color: var(--marca); font-weight: 600; }
+td.bien { color: var(--exito); font-weight: 600; }
 td.mal { color: var(--error); font-weight: 600; }
 .cerrar-sesion { width: auto; display: block; margin: 16px 0 0 auto; padding: 8px 16px; }
 
@@ -217,7 +261,7 @@ td.mal { color: var(--error); font-weight: 600; }
 .datos.ficha { font-size: 14px; align-content: start; }
 .datos.ficha dd { text-transform: none; font-weight: 500; }
 .reglas { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 2px; font-size: 14px; }
-.reglas .bien { color: var(--marca); }
+.reglas .bien { color: var(--exito); }
 .reglas .mal { color: var(--error); font-weight: 600; }
 .acciones-revision { margin-top: 12px; }
 .botones { display: flex; gap: 8px; }
@@ -260,7 +304,7 @@ input[type='range'] { width: 100%; accent-color: var(--marca); }
 .buscador input { flex: 1; min-width: 0; }
 .buscador button { width: auto; margin: 0; }
 td.pendiente { color: #b26a00; font-weight: 600; }
-td.bien { color: var(--marca); font-weight: 600; }
+td.bien { color: var(--exito); font-weight: 600; }
 td select { padding: 6px 8px; }
 .rol { text-transform: capitalize; }
 .registro { border-top: 1px solid var(--linea); margin-top: 12px; padding-top: 12px; }
